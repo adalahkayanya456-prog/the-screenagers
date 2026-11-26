@@ -1,0 +1,2760 @@
+
+
+
+Ikon HTML
+blink-buddy-alarm
+<!DOCTYPE html>
+<html lang="id" data-theme="pink-white">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BLINK BUDDY — Smart Aesthetic Alarm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bangers&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       1. VARIABEL & 10 TEMA DINAMIS (DEFAULT: PINK & WHITE)
+       ===================================================================== */
+    :root {
+      --bg-page: linear-gradient(135deg, #fff0f5 0%, #ffe4ee 50%, #ffffff 100%);
+      --bg-shell: rgba(255, 255, 255, 0.95);
+      --bg-card: #ffffff;
+      --bg-card-soft: #fff5f8;
+      --bg-input: #fff8fa;
+      --text-main: #3d1626;
+      --text-muted: #8f5c71;
+      --accent: #ff4d8d;
+      --accent-2: #ff85b3;
+      --accent-text: #ffffff;
+      --border-color: #ffc2d8;
+      --border-width: 2px;
+      --radius-card: 24px;
+      --radius-pill: 999px;
+      --shadow-shell: 0 24px 60px rgba(255, 77, 141, 0.16);
+      --shadow-card: 0 10px 25px rgba(255, 77, 141, 0.1);
+      --backdrop-blur: blur(0px);
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-display: 'Fredoka', sans-serif;
+      --clock-font: 'Fredoka', sans-serif;
+      --pattern: radial-gradient(rgba(255, 77, 141, 0.15) 1.5px, transparent 1.5px);
+      --pattern-size: 22px 22px;
+      --decor-glow-1: rgba(255, 77, 141, 0.22);
+      --decor-glow-2: rgba(255, 179, 207, 0.35);
+    }
+
+    [data-theme="liquid-glass"] {
+      --bg-page: radial-gradient(circle at 15% 20%, #a5f3fc 0%, #c4b5fd 40%, #fbcfe8 75%, #93c5fd 100%);
+      --bg-shell: rgba(255, 255, 255, 0.34);
+      --bg-card: rgba(255, 255, 255, 0.46);
+      --bg-card-soft: rgba(255, 255, 255, 0.30);
+      --bg-input: rgba(255, 255, 255, 0.55);
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --accent: #0284c7;
+      --accent-2: #7c3aed;
+      --accent-text: #ffffff;
+      --border-color: rgba(255, 255, 255, 0.78);
+      --border-width: 1.5px;
+      --radius-card: 28px;
+      --shadow-shell: 0 30px 70px rgba(15, 23, 42, 0.2), inset 0 1px 1px rgba(255,255,255,0.9);
+      --shadow-card: 0 12px 32px rgba(31, 38, 135, 0.12), inset 0 1px 1px rgba(255,255,255,0.8);
+      --backdrop-blur: blur(22px) saturate(180%);
+      --pattern: none;
+      --decor-glow-1: rgba(56, 189, 248, 0.35);
+      --decor-glow-2: rgba(167, 139, 250, 0.35);
+    }
+
+    [data-theme="cartoon"] {
+      --bg-page: #ffde59;
+      --bg-shell: #fffdf5;
+      --bg-card: #ffffff;
+      --bg-card-soft: #ffedd5;
+      --bg-input: #fff6d6;
+      --text-main: #18181b;
+      --text-muted: #3f3f46;
+      --accent: #ff3131;
+      --accent-2: #38b6ff;
+      --accent-text: #ffffff;
+      --border-color: #18181b;
+      --border-width: 3px;
+      --radius-card: 20px;
+      --shadow-shell: 12px 12px 0px #18181b;
+      --shadow-card: 5px 5px 0px #18181b;
+      --font-display: 'Fredoka', sans-serif;
+      --clock-font: 'Fredoka', sans-serif;
+      --pattern: radial-gradient(#18181b 1.5px, transparent 1.5px);
+      --pattern-size: 24px 24px;
+      --decor-glow-1: rgba(56, 182, 255, 0.25);
+      --decor-glow-2: rgba(255, 49, 49, 0.2);
+    }
+
+    [data-theme="manga"] {
+      --bg-page: #e5e5e5;
+      --bg-shell: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-soft: #f4f4f5;
+      --bg-input: #fafafa;
+      --text-main: #09090b;
+      --text-muted: #52525b;
+      --accent: #09090b;
+      --accent-2: #3f3f46;
+      --accent-text: #ffffff;
+      --border-color: #09090b;
+      --border-width: 3px;
+      --radius-card: 6px;
+      --shadow-shell: 10px 10px 0px #09090b;
+      --shadow-card: 5px 5px 0px #09090b;
+      --font-display: 'Bangers', cursive;
+      --clock-font: 'Bangers', cursive;
+      --pattern: radial-gradient(#09090b 1.2px, transparent 1.2px);
+      --pattern-size: 12px 12px;
+      --decor-glow-1: rgba(0, 0, 0, 0.08);
+      --decor-glow-2: rgba(0, 0, 0, 0.06);
+    }
+
+    [data-theme="cyberpunk"] {
+      --bg-page: linear-gradient(135deg, #090514 0%, #16092b 100%);
+      --bg-shell: #0f0a1f;
+      --bg-card: #181130;
+      --bg-card-soft: #221742;
+      --bg-input: #140d29;
+      --text-main: #f8fafc;
+      --text-muted: #a5b4fc;
+      --accent: #00f5d4;
+      --accent-2: #ff007f;
+      --accent-text: #090514;
+      --border-color: #00f5d4;
+      --border-width: 1.5px;
+      --radius-card: 18px;
+      --shadow-shell: 0 0 45px rgba(0, 245, 212, 0.25);
+      --shadow-card: 0 0 20px rgba(255, 0, 127, 0.18);
+      --clock-font: 'Orbitron', sans-serif;
+      --pattern: linear-gradient(rgba(0, 245, 212, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 245, 212, 0.06) 1px, transparent 1px);
+      --pattern-size: 26px 26px;
+      --decor-glow-1: rgba(0, 245, 212, 0.22);
+      --decor-glow-2: rgba(255, 0, 127, 0.22);
+    }
+
+    [data-theme="matcha"] {
+      --bg-page: linear-gradient(135deg, #e9f2e6 0%, #f5f2eb 100%);
+      --bg-shell: #fbfaf6;
+      --bg-card: #ffffff;
+      --bg-card-soft: #eef5ec;
+      --bg-input: #f4f7f2;
+      --text-main: #283618;
+      --text-muted: #606c38;
+      --accent: #588157;
+      --accent-2: #a3b18a;
+      --accent-text: #ffffff;
+      --border-color: #ccd5ae;
+      --border-width: 2px;
+      --radius-card: 24px;
+      --shadow-shell: 0 24px 55px rgba(88, 129, 87, 0.16);
+      --shadow-card: 0 8px 20px rgba(88, 129, 87, 0.08);
+      --pattern: none;
+      --decor-glow-1: rgba(88, 129, 87, 0.18);
+      --decor-glow-2: rgba(163, 177, 138, 0.25);
+    }
+
+    [data-theme="galaxy"] {
+      --bg-page: radial-gradient(circle at top, #1e1b4b 0%, #090d16 100%);
+      --bg-shell: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-soft: #273549;
+      --bg-input: #162033;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #818cf8;
+      --accent-2: #c084fc;
+      --accent-text: #0f172a;
+      --border-color: #334155;
+      --border-width: 1.5px;
+      --radius-card: 24px;
+      --shadow-shell: 0 25px 60px rgba(0, 0, 0, 0.6);
+      --shadow-card: 0 10px 24px rgba(0, 0, 0, 0.3);
+      --pattern: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+      --pattern-size: 30px 30px;
+      --decor-glow-1: rgba(129, 140, 248, 0.22);
+      --decor-glow-2: rgba(192, 132, 252, 0.2);
+    }
+
+    [data-theme="sunset"] {
+      --bg-page: linear-gradient(135deg, #ffedd5 0%, #fed7aa 50%, #fecdd3 100%);
+      --bg-shell: #fffaf5;
+      --bg-card: #ffffff;
+      --bg-card-soft: #ffedd5;
+      --bg-input: #fff5eb;
+      --text-main: #431407;
+      --text-muted: #9a3412;
+      --accent: #f97316;
+      --accent-2: #fb7185;
+      --accent-text: #ffffff;
+      --border-color: #fdba74;
+      --border-width: 2px;
+      --radius-card: 24px;
+      --shadow-shell: 0 24px 55px rgba(249, 115, 22, 0.18);
+      --shadow-card: 0 10px 22px rgba(249, 115, 22, 0.1);
+      --pattern: none;
+      --decor-glow-1: rgba(249, 115, 22, 0.22);
+      --decor-glow-2: rgba(251, 113, 133, 0.22);
+    }
+
+    [data-theme="y2k"] {
+      --bg-page: linear-gradient(135deg, #ff66c4 0%, #5ce1e6 100%);
+      --bg-shell: #fdf2f8;
+      --bg-card: #ffffff;
+      --bg-card-soft: #e0f2fe;
+      --bg-input: #fce7f3;
+      --text-main: #4a044e;
+      --text-muted: #86198f;
+      --accent: #d946ef;
+      --accent-2: #06b6d4;
+      --accent-text: #ffffff;
+      --border-color: #f0abfc;
+      --border-width: 2.5px;
+      --radius-card: 26px;
+      --shadow-shell: 0 25px 60px rgba(217, 70, 239, 0.3);
+      --shadow-card: 0 8px 20px rgba(6, 182, 212, 0.15);
+      --clock-font: 'Orbitron', sans-serif;
+      --pattern: radial-gradient(rgba(217, 70, 239, 0.15) 2px, transparent 2px);
+      --pattern-size: 20px 20px;
+      --decor-glow-1: rgba(217, 70, 239, 0.25);
+      --decor-glow-2: rgba(6, 182, 212, 0.25);
+    }
+
+    [data-theme="lavender"] {
+      --bg-page: linear-gradient(135deg, #f3e8ff 0%, #e0e7ff 100%);
+      --bg-shell: #faf5ff;
+      --bg-card: #ffffff;
+      --bg-card-soft: #f3e8ff;
+      --bg-input: #f8f0ff;
+      --text-main: #2e1065;
+      --text-muted: #6b21a8;
+      --accent: #9333ea;
+      --accent-2: #6366f1;
+      --accent-text: #ffffff;
+      --border-color: #d8b4fe;
+      --border-width: 2px;
+      --radius-card: 24px;
+      --shadow-shell: 0 24px 55px rgba(147, 51, 234, 0.16);
+      --shadow-card: 0 10px 24px rgba(147, 51, 234, 0.1);
+      --pattern: none;
+      --decor-glow-1: rgba(147, 51, 234, 0.2);
+      --decor-glow-2: rgba(99, 102, 241, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-body);
+      background: var(--bg-page);
+      color: var(--text-main);
+      transition: background 0.45s ease, color 0.35s ease;
+    }
+
+    /* =====================================================================
+       2. HALAMAN 1: LOADING SCREEN INTERAKTIF & ANIMASI MATA BERKEDIP
+       ===================================================================== */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(145deg, #ffdee9 0%, #fff5f8 45%, #ffe0ec 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #loading-screen.hidden {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .floating-bubbles span {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 77, 141, 0.14);
+      animation: floatBubble 6s infinite ease-in-out;
+      pointer-events: none;
+    }
+    .floating-bubbles span:nth-child(1) { width: 110px; height: 110px; top: 10%; left: 10%; animation-delay: 0s; }
+    .floating-bubbles span:nth-child(2) { width: 160px; height: 160px; bottom: 12%; right: 10%; animation-delay: 1.5s; }
+    .floating-bubbles span:nth-child(3) { width: 70px; height: 70px; top: 22%; right: 20%; animation-delay: 0.8s; }
+    .floating-bubbles span:nth-child(4) { width: 90px; height: 90px; bottom: 24%; left: 16%; animation-delay: 2.2s; }
+
+    @keyframes floatBubble {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-20px) scale(1.08); }
+    }
+
+    .mascot-logo-wrap {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      background: #ffffff;
+      border-radius: 40px;
+      border: 4px solid #ff4d8d;
+      box-shadow: 0 22px 45px rgba(255, 77, 141, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      animation: mascotBounce 2.2s infinite ease-in-out;
+    }
+
+    @keyframes mascotBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-10px) rotate(-3deg); }
+      75% { transform: translateY(-6px) rotate(3deg); }
+    }
+
+    .eye-lid {
+      transform-origin: center;
+      animation: blinkAnim 3.4s infinite;
+    }
+
+    @keyframes blinkAnim {
+      0%, 42%, 48%, 92%, 98%, 100% { transform: scaleY(1); }
+      45%, 95% { transform: scaleY(0.08); }
+    }
+
+    .load-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #ff2a78;
+      letter-spacing: 1px;
+      text-shadow: 0 4px 12px rgba(255, 77, 141, 0.2);
+      margin-bottom: 6px;
+    }
+
+    .load-subtitle {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #8f4763;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+
+    .progress-box {
+      width: min(340px, 85vw);
+      background: #ffffff;
+      border: 2px solid #ffb3cf;
+      border-radius: 999px;
+      padding: 5px;
+      box-shadow: 0 8px 20px rgba(255, 77, 141, 0.14);
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 14px;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff4d8d, #ff85b3, #ff4d8d);
+      background-size: 200% 100%;
+      animation: shimmerBar 1.5s linear infinite;
+      transition: width 0.2s ease;
+    }
+
+    @keyframes shimmerBar {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .load-status-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #7d445b;
+      margin-bottom: 36px;
+      min-height: 22px;
+    }
+
+    .team-credit-badge {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #ffc2d8;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #4a192c;
+      box-shadow: 0 8px 20px rgba(255, 77, 141, 0.12);
+    }
+
+    .team-credit-badge span {
+      color: #ff2a78;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       3. APP SHELL FULLSCREEN & HIASAN DEKORATIF DINAMIS PER TEMA
+       ===================================================================== */
+    .app-shell {
+      width: 100vw;
+      height: 100dvh;
+      background: var(--bg-shell);
+      background-image: var(--pattern);
+      background-size: var(--pattern-size);
+      backdrop-filter: var(--backdrop-blur);
+      -webkit-backdrop-filter: var(--backdrop-blur);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transition: all 0.4s ease;
+    }
+
+    .ambient-blob {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(48px);
+      z-index: 0;
+      transition: background 0.5s ease;
+    }
+    .ambient-blob-1 {
+      width: 340px;
+      height: 340px;
+      top: 60px;
+      right: -80px;
+      background: var(--decor-glow-1);
+    }
+    .ambient-blob-2 {
+      width: 300px;
+      height: 300px;
+      bottom: 20px;
+      left: -70px;
+      background: var(--decor-glow-2);
+    }
+
+    .app-header {
+      padding: 15px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      z-index: 10;
+      gap: 16px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-mini-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex-shrink: 0;
+    }
+
+    .brand-mini:hover .brand-mini-icon {
+      transform: rotate(-10deg) scale(1.08);
+    }
+
+    .brand-mini-text h1 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .brand-mini-text p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card-soft);
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-color);
+    }
+
+    .desktop-nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.22s ease;
+    }
+
+    .desktop-nav-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .theme-quick-btn {
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+      border: var(--border-width) solid var(--border-color);
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .theme-quick-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .app-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 32px 32px;
+      scroll-behavior: smooth;
+      position: relative;
+      z-index: 2;
+    }
+
+    .app-content::-webkit-scrollbar {
+      width: 6px;
+    }
+    .app-content::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 10px;
+    }
+
+    .page-view {
+      display: none;
+      max-width: 1260px;
+      margin: 0 auto;
+      width: 100%;
+      animation: pageFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       4. HALAMAN 2: JAM, HIASAN WIDGET TEMA & DAFTAR ALARM
+       ===================================================================== */
+    .alarm-workspace {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .left-column-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .clock-hero-card {
+      background: var(--bg-card);
+      border: var(--border-width) solid var(--border-color);
+      border-radius: var(--radius-card);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .clock-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .greeting-pill {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      background: var(--bg-card-soft);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color);
+    }
+
+    .date-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .clock-mode-toggle {
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .clock-mode-toggle:hover {
+      transform: scale(1.04);
+    }
+
+    .digital-clock-box {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+      padding: 24px 0;
+    }
+
+    .time-hm {
+      font-family: var(--clock-font);
+      font-size: clamp(3.6rem, 5.5vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -2px;
+      color: var(--text-main);
+    }
+
+    .time-sec-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .time-sec {
+      font-family: var(--clock-font);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 16px;
+      min-width: 58px;
+      text-align: center;
+      transition: transform 0.15s ease;
+    }
+
+    .time-sec.pulse {
+      transform: scale(1.08);
+    }
+
+    .sec-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 5px;
+      letter-spacing: 1px;
+    }
+
+    .analog-clock-box {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 14px 0;
+    }
+    .analog-clock-box.active {
+      display: flex;
+    }
+    .digital-clock-box.hidden {
+      display: none;
+    }
+
+    .next-alarm-banner {
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      gap: 10px;
+    }
+
+    .next-alarm-banner strong {
+      color: var(--accent);
+    }
+
+    .mini-tool-chip {
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mini-tool-chip:hover {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .theme-vibe-card {
+      background: var(--bg-card);
+      border: var(--border-width) solid var(--border-color);
+      border-radius: var(--radius-card);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .vibe-badge-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      animation: gentleFloat 3s infinite ease-in-out;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .vibe-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .vibe-quote {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .vibe-swatches {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-theme-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--bg-card);
+      box-shadow: 0 0 0 1.5px var(--border-color);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .mini-theme-dot:hover {
+      transform: scale(1.2);
+    }
+
+    .section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .section-bar h2 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .btn-add-alarm {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: var(--border-width) solid var(--border-color);
+      border-radius: var(--radius-pill);
+      padding: 11px 22px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-add-alarm:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .alarm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .empty-alarm-card {
+      background: var(--bg-card);
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius-card);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-alarm-card h3 {
+      font-family: var(--font-display);
+      color: var(--text-main);
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    .alarm-item {
+      background: var(--bg-card);
+      border: var(--border-width) solid var(--border-color);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: slideUpCard 0.35s ease;
+    }
+
+    @keyframes slideUpCard {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .alarm-item.inactive {
+      opacity: 0.58;
+    }
+
+    .alarm-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .alarm-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 2px solid var(--border-color);
+      background: var(--bg-card-soft);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .alarm-info {
+      min-width: 0;
+    }
+
+    .alarm-time-val {
+      font-family: var(--clock-font);
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .alarm-label-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .alarm-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .meta-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--bg-card-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      max-width: 175px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .alarm-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 52px;
+      height: 30px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--bg-card-soft);
+      border: 2px solid var(--border-color);
+      transition: 0.3s;
+      border-radius: 999px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--text-muted);
+      transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+    input:checked + .slider:before {
+      transform: translateX(22px);
+      background-color: var(--accent-text);
+    }
+
+    .btn-icon-small {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-icon-small:hover {
+      background: var(--accent);
+      color: var(--accent-text);
+      transform: scale(1.06);
+    }
+
+    /* =====================================================================
+       5. BOTTOM NAVIGATION BAR (KHUSUS LAYAR HP)
+       ===================================================================== */
+    .bottom-nav {
+      display: none;
+      background: var(--bg-card);
+      border-top: 1.5px solid var(--border-color);
+      padding: 10px 16px 14px;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 15;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 16px;
+      border-radius: 16px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--bg-card-soft);
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+       6. MODAL TAMBAH / EDIT ALARM
+       ===================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(15, 10, 25, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: var(--border-width) solid var(--border-color);
+      border-radius: 28px;
+      padding: 24px 26px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+      transform: scale(0.94) translateY(16px);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.open .modal-sheet {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--border-color);
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+    }
+
+    .btn-close-modal {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .time-picker-container {
+      background: var(--bg-card-soft);
+      border: 2px solid var(--border-color);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .time-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .time-step-btn {
+      width: 56px;
+      height: 30px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .time-input-num {
+      width: 78px;
+      height: 62px;
+      text-align: center;
+      font-family: var(--clock-font);
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--text-main);
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      outline: none;
+    }
+
+    .time-colon {
+      font-family: var(--clock-font);
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent);
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .preset-chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .preset-chip.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .day-chip {
+      padding: 10px 2px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .day-chip.selected {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .upload-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .upload-btn-label {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 2px dashed var(--accent);
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .btn-preview-audio {
+      padding: 12px 15px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .wallpaper-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .wp-thumb-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      border: 2px solid var(--border-color);
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .wp-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preset-wallpapers {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    .wp-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+
+    .btn-save-alarm {
+      width: 100%;
+      margin-top: 10px;
+      padding: 15px;
+      border-radius: 18px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-save-alarm:hover {
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+       7. HALAMAN 3: PILIHAN 10 TEMA INTERAKTIF
+       ===================================================================== */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .theme-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: 22px;
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .theme-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .theme-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-2);
+    }
+
+    .theme-preview-banner {
+      height: 68px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: 1.5px solid rgba(0,0,0,0.1);
+    }
+
+    .theme-card-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* =====================================================================
+       8. HALAMAN 4: ABOUT (TIM THE SCREENAGERS)
+       ===================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .about-hero {
+      background: var(--bg-card);
+      border: var(--border-width) solid var(--border-color);
+      border-radius: var(--radius-card);
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .about-logo {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 16px;
+      border-radius: 26px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.16);
+    }
+
+    .about-hero h2 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .team-pill {
+      display: inline-block;
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border-color);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .members-box {
+      background: var(--bg-card);
+      border: var(--border-width) solid var(--border-color);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .member-card {
+      background: var(--bg-card-soft);
+      border: 1.5px solid var(--border-color);
+      border-radius: 18px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      transition: transform 0.25s ease;
+    }
+
+    .member-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .member-card:hover {
+      transform: translateX(6px);
+    }
+
+    .member-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .member-name {
+      font-weight: 800;
+      font-size: 0.96rem;
+      text-transform: capitalize;
+      line-height: 1.3;
+    }
+
+    .member-role {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       9. LAYAR ALARM BERBUNYI FULLSCREEN (RINGING OVERLAY)
+       ===================================================================== */
+    #ringing-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 8000;
+      background: #1a0913;
+      background-size: cover;
+      background-position: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 56px 24px 64px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    #ringing-screen.active {
+      display: flex;
+      animation: ringZoomIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes ringZoomIn {
+      from { opacity: 0; transform: scale(1.08); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .ringing-backdrop {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.72) 100%);
+      backdrop-filter: blur(4px);
+      z-index: 1;
+    }
+
+    .ringing-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: space-between;
+    }
+
+    .ringing-bell-badge {
+      width: 110px;
+      height: 110px;
+      border-radius: 36px;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: bellShake 0.45s infinite alternate ease-in-out;
+      box-shadow: 0 0 40px rgba(255, 77, 141, 0.6);
+    }
+
+    @keyframes bellShake {
+      0% { transform: rotate(-14deg) scale(1); }
+      100% { transform: rotate(14deg) scale(1.08); }
+    }
+
+    .ringing-time {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 4.8rem;
+      font-weight: 800;
+      line-height: 1;
+      text-shadow: 0 6px 24px rgba(0,0,0,0.5);
+    }
+
+    .ringing-label {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 8px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .ringing-audio-tag {
+      font-size: 0.85rem;
+      margin-top: 12px;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .ringing-controls {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .btn-snooze {
+      width: 100%;
+      padding: 16px;
+      border-radius: 999px;
+      border: 2px solid rgba(255,255,255,0.75);
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-dismiss {
+      width: 100%;
+      padding: 18px;
+      border-radius: 999px;
+      border: none;
+      background: #ff2a78;
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(255, 42, 120, 0.55);
+    }
+
+    #toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      z-index: 9000;
+      background: var(--text-main);
+      color: var(--bg-card);
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .alarm-workspace {
+        grid-template-columns: 1fr;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-header {
+        padding: 12px 16px;
+      }
+      .desktop-nav {
+        display: none;
+      }
+      .bottom-nav {
+        display: flex;
+      }
+      .app-content {
+        padding: 16px 16px 24px;
+      }
+      .theme-vibe-card {
+        flex-wrap: wrap;
+      }
+      .modal-overlay {
+        padding: 0;
+        align-items: flex-end;
+      }
+      .modal-sheet {
+        max-width: 100%;
+        border-radius: 28px 28px 0 0;
+        max-height: 92dvh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast">Notifikasi</div>
+
+  <!-- HALAMAN 1: LOADING SCREEN -->
+  <section id="loading-screen">
+    <div class="floating-bubbles">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="mascot-logo-wrap">
+      <svg width="88" height="88" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="42" fill="#FFF0F5" stroke="#FF4D8D" stroke-width="5"/>
+        <path d="M22 18L12 10M78 18L88 10" stroke="#FF4D8D" stroke-width="5" stroke-linecap="round"/>
+        <g class="eye-lid">
+          <ellipse cx="35" cy="46" rx="7" ry="10" fill="#3D1626"/>
+          <circle cx="33" cy="42" r="2.8" fill="#FFFFFF"/>
+          <ellipse cx="65" cy="46" rx="7" ry="10" fill="#3D1626"/>
+          <circle cx="63" cy="42" r="2.8" fill="#FFFFFF"/>
+        </g>
+        <ellipse cx="25" cy="58" rx="6" ry="3.5" fill="#FF85B3" opacity="0.7"/>
+        <ellipse cx="75" cy="58" rx="6" ry="3.5" fill="#FF85B3" opacity="0.7"/>
+        <path d="M40 62C43 68 57 68 60 62" stroke="#FF2A78" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="load-title">BLINK BUDDY</div>
+    <div class="load-subtitle">Smart Aesthetic Alarm</div>
+
+    <div class="progress-box">
+      <div class="progress-fill" id="load-progress-bar"></div>
+    </div>
+    <div class="load-status-text" id="load-status-text">Menyiapkan jam presisi...</div>
+
+    <div class="team-credit-badge">
+      Created by <span>THE SCREENAGERS</span>
+    </div>
+  </section>
+
+  <!-- APP SHELL UTAMA -->
+  <div class="app-shell">
+    <div class="ambient-blob ambient-blob-1"></div>
+    <div class="ambient-blob ambient-blob-2"></div>
+
+    <header class="app-header">
+      <div class="brand-mini" onclick="switchTab('alarm')">
+        <div class="brand-mini-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/>
+          </svg>
+        </div>
+        <div class="brand-mini-text">
+          <h1>BLINK BUDDY</h1>
+          <p id="active-theme-name">Tema: Pink & White</p>
+        </div>
+      </div>
+
+      <nav class="desktop-nav">
+        <button class="desktop-nav-btn active" id="dnav-alarm" onclick="switchTab('alarm')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg>
+          Jam & Alarm
+        </button>
+        <button class="desktop-nav-btn" id="dnav-themes" onclick="switchTab('themes')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          10 Tema
+        </button>
+        <button class="desktop-nav-btn" id="dnav-about" onclick="switchTab('about')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          About Tim
+        </button>
+      </nav>
+
+      <button class="theme-quick-btn" onclick="switchTab('themes')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        Pilih Tema
+      </button>
+    </header>
+
+    <main class="app-content">
+      <!-- HALAMAN 2: JAM & ALARM -->
+      <div id="page-alarm" class="page-view active">
+        <div class="alarm-workspace">
+          <div class="left-column-stack">
+            <div class="clock-hero-card">
+              <div class="clock-top-meta">
+                <div>
+                  <span class="greeting-pill" id="greeting-text">Selamat Pagi</span>
+                  <div class="date-text" id="live-date">Memuat tanggal...</div>
+                </div>
+                <button class="clock-mode-toggle" id="btn-toggle-clock-mode" onclick="toggleClockDisplayMode()">
+                  Mode Analog
+                </button>
+              </div>
+
+              <div class="digital-clock-box" id="digital-clock-box">
+                <div class="time-hm" id="live-hm">00:00</div>
+                <div class="time-sec-wrap">
+                  <div class="time-sec" id="live-sec">00</div>
+                  <div class="sec-label">DETIK</div>
+                </div>
+              </div>
+
+              <div class="analog-clock-box" id="analog-clock-box">
+                <svg width="210" height="210" viewBox="0 0 200 200">
+                  <circle cx="100" cy="100" r="90" fill="var(--bg-card-soft)" stroke="var(--accent)" stroke-width="6"/>
+                  <circle cx="100" cy="22" r="4" fill="var(--text-main)"/>
+                  <circle cx="178" cy="100" r="4" fill="var(--text-main)"/>
+                  <circle cx="100" cy="178" r="4" fill="var(--text-main)"/>
+                  <circle cx="22" cy="100" r="4" fill="var(--text-main)"/>
+                  <line id="hand-hour" x1="100" y1="100" x2="100" y2="52" stroke="var(--text-main)" stroke-width="6" stroke-linecap="round"/>
+                  <line id="hand-min" x1="100" y1="100" x2="100" y2="34" stroke="var(--text-main)" stroke-width="4" stroke-linecap="round"/>
+                  <line id="hand-sec" x1="100" y1="112" x2="100" y2="26" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="100" cy="100" r="6" fill="var(--accent)"/>
+                </svg>
+              </div>
+
+              <div class="next-alarm-banner">
+                <span id="next-alarm-info">Tidak ada alarm aktif</span>
+                <button class="mini-tool-chip" onclick="openQuickTimerModal()">Timer</button>
+              </div>
+            </div>
+
+            <!-- Hiasan Atmosfer & Ganti Tema Cepat -->
+            <div class="theme-vibe-card">
+              <div style="display:flex; align-items:center; gap:14px; min-width:0;">
+                <div class="vibe-badge-box" id="theme-vibe-icon">🎀</div>
+                <div style="min-width:0;">
+                  <div class="vibe-title" id="theme-vibe-title">Pink & White Vibe</div>
+                  <div class="vibe-quote" id="theme-vibe-quote">Lembut, manis, dan penuh energi positif hari ini.</div>
+                </div>
+              </div>
+              <div class="vibe-swatches" title="Ganti Tema Cepat">
+                <div class="mini-theme-dot" style="background:#ff4d8d;" onclick="applyTheme('pink-white'); showToast('Tema Pink & White')"></div>
+                <div class="mini-theme-dot" style="background:#38bdf8;" onclick="applyTheme('liquid-glass'); showToast('Tema Liquid Glass')"></div>
+                <div class="mini-theme-dot" style="background:#ffde59;" onclick="applyTheme('cartoon'); showToast('Tema Kartun Pop')"></div>
+                <div class="mini-theme-dot" style="background:#18181b;" onclick="applyTheme('manga'); showToast('Tema Manga Jepang')"></div>
+                <div class="mini-theme-dot" style="background:#00f5d4;" onclick="applyTheme('cyberpunk'); showToast('Tema Cyberpunk Neon')"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-bar">
+              <div>
+                <h2>Daftar Alarm</h2>
+                <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;" id="alarm-count-label">0 alarm tersimpan</span>
+              </div>
+              <button type="button" class="btn-add-alarm" id="btn-open-add-alarm" onclick="openAlarmModal()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg>
+                Tambah Alarm
+              </button>
+            </div>
+
+            <div class="alarm-list" id="alarm-list-container"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HALAMAN 3: 10 TEMA -->
+      <div id="page-themes" class="page-view">
+        <div class="section-bar">
+          <div>
+            <h2>Pilih Tema Tampilan</h2>
+            <p style="font-size:0.86rem; color:var(--text-muted); font-weight:600;">10 gaya visual interaktif — klik untuk langsung mengubah tampilan</p>
+          </div>
+        </div>
+        <div class="themes-grid" id="themes-grid-container"></div>
+      </div>
+
+      <!-- HALAMAN 4: ABOUT -->
+      <div id="page-about" class="page-view">
+        <div class="about-grid">
+          <div class="about-hero">
+            <div class="about-logo">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/>
+              </svg>
+            </div>
+            <h2>BLINK BUDDY</h2>
+            <div class="team-pill">THE SCREENAGERS</div>
+            <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.65;">
+              Aplikasi jam & alarm ponsel modern dengan kustomisasi wallpaper layar penuh, audio lagu pribadi tanpa suara beep bawaan, serta 10 tema visual interaktif.
+            </p>
+          </div>
+
+          <div class="members-box">
+            <h3 style="font-family:var(--font-display); font-size:1.25rem; margin-bottom:14px;">Anggota Tim Pengembang</h3>
+
+            <div class="member-card">
+              <div class="member-num">1</div>
+              <div>
+                <div class="member-name">Anashya Sabrina Putri Setiawan</div>
+                <div class="member-role">Member 01 • The Screenagers</div>
+              </div>
+            </div>
+
+            <div class="member-card">
+              <div class="member-num">2</div>
+              <div>
+                <div class="member-name">Afkarina Diyanatul Fakhiroh</div>
+                <div class="member-role">Member 02 • The Screenagers</div>
+              </div>
+            </div>
+
+            <div class="member-card">
+              <div class="member-num">3</div>
+              <div>
+                <div class="member-name">Citra Lestari</div>
+                <div class="member-role">Member 03 • The Screenagers</div>
+              </div>
+            </div>
+
+            <div class="member-card">
+              <div class="member-num">4</div>
+              <div>
+                <div class="member-name">Mutia Rizky Febiliana</div>
+                <div class="member-role">Member 04 • The Screenagers</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" id="nav-alarm" onclick="switchTab('alarm')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg>
+        <span>Alarm</span>
+      </button>
+      <button class="nav-btn" id="nav-themes" onclick="switchTab('themes')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        <span>Tema</span>
+      </button>
+      <button class="nav-btn" id="nav-about" onclick="switchTab('about')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>About</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT ALARM -->
+  <div class="modal-overlay" id="alarm-modal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modal-alarm-title">Setel Alarm Baru</h3>
+        <button type="button" class="btn-close-modal" onclick="closeAlarmModal()">✕</button>
+      </div>
+
+      <input type="hidden" id="edit-alarm-id" value="" />
+
+      <div class="time-picker-container">
+        <div class="time-col">
+          <button type="button" class="time-step-btn" onclick="stepTime('hour', 1)">▲</button>
+          <input type="number" id="input-hour" class="time-input-num" min="0" max="23" value="07" onchange="padTimeInput(this, 23)" />
+          <button type="button" class="time-step-btn" onclick="stepTime('hour', -1)">▼</button>
+        </div>
+        <div class="time-colon">:</div>
+        <div class="time-col">
+          <button type="button" class="time-step-btn" onclick="stepTime('minute', 1)">▲</button>
+          <input type="number" id="input-minute" class="time-input-num" min="0" max="59" value="00" onchange="padTimeInput(this, 59)" />
+          <button type="button" class="time-step-btn" onclick="stepTime('minute', -1)">▼</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-label">Label / Nama Alarm</label>
+        <input type="text" id="input-label" class="text-input" placeholder="Contoh: Bangun Sekolah, Skincare Malam..." maxlength="40" />
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">
+          <span>Ulangi Hari</span>
+          <span id="repeat-summary-text" style="color:var(--accent); font-size:0.78rem;">Sekali Saja</span>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-chip active" id="preset-once" onclick="applyRepeatPreset('once')">Sekali</button>
+          <button type="button" class="preset-chip" id="preset-weekdays" onclick="applyRepeatPreset('weekdays')">Senin - Jumat</button>
+          <button type="button" class="preset-chip" id="preset-everyday" onclick="applyRepeatPreset('everyday')">Setiap Hari</button>
+        </div>
+        <div class="days-grid" id="days-selector-grid">
+          <div class="day-chip" data-day="1" onclick="toggleDayChip(1)">Sen</div>
+          <div class="day-chip" data-day="2" onclick="toggleDayChip(2)">Sel</div>
+          <div class="day-chip" data-day="3" onclick="toggleDayChip(3)">Rab</div>
+          <div class="day-chip" data-day="4" onclick="toggleDayChip(4)">Kam</div>
+          <div class="day-chip" data-day="5" onclick="toggleDayChip(5)">Jum</div>
+          <div class="day-chip" data-day="6" onclick="toggleDayChip(6)">Sab</div>
+          <div class="day-chip" data-day="0" onclick="toggleDayChip(0)">Min</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">
+          <span>Pilih Lagu / Audio Alarm Sendiri</span>
+          <span style="color:var(--accent); font-size:0.75rem;">Wajib Dipilih</span>
+        </div>
+        <div class="upload-box">
+          <label class="upload-btn-label" for="input-audio-file">
+            <span id="audio-file-name-display">Unggah File Audio (MP3 / WAV)</span>
+          </label>
+          <input type="file" id="input-audio-file" accept="audio/*" style="display:none" onchange="handleAudioUpload(event)" />
+          <button type="button" class="btn-preview-audio" id="btn-test-audio" onclick="togglePreviewAudio()">Tes</button>
+        </div>
+        <p style="font-size:0.73rem; color:var(--text-muted); margin-top:5px;">
+          Tanpa suara beep bawaan — lagu pilihanmu akan diputar penuh saat alarm menyala.
+        </p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Foto / Wallpaper Layar Alarm</label>
+        <div class="wallpaper-preview-row">
+          <div class="wp-thumb-box" id="wp-preview-box">✨</div>
+          <div style="flex:1">
+            <label class="upload-btn-label" for="input-wallpaper-file" style="padding:10px;">
+              <span>Unggah Foto Sendiri</span>
+            </label>
+            <input type="file" id="input-wallpaper-file" accept="image/*" style="display:none" onchange="handleWallpaperUpload(event)" />
+            <div class="preset-wallpapers">
+              <span style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">Preset:</span>
+              <div class="wp-swatch" style="background:linear-gradient(135deg,#ff4d8d,#ffb3cf)" onclick="selectPresetGradient('linear-gradient(135deg,#ff4d8d,#ffb3cf)')"></div>
+              <div class="wp-swatch" style="background:linear-gradient(135deg,#0284c7,#7c3aed)" onclick="selectPresetGradient('linear-gradient(135deg,#0284c7,#7c3aed)')"></div>
+              <div class="wp-swatch" style="background:linear-gradient(135deg,#f97316,#fb7185)" onclick="selectPresetGradient('linear-gradient(135deg,#f97316,#fb7185)')"></div>
+              <div class="wp-swatch" style="background:linear-gradient(135deg,#1e1b4b,#6366f1)" onclick="selectPresetGradient('linear-gradient(135deg,#1e1b4b,#6366f1)')"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group" style="display:flex; align-items:center; justify-content:space-between;">
+        <label class="form-label" style="margin:0;">Durasi Tunda (Snooze)</label>
+        <select id="input-snooze" class="text-input" style="width:auto; padding:8px 14px;">
+          <option value="5">5 Menit</option>
+          <option value="10" selected>10 Menit</option>
+          <option value="15">15 Menit</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn-save-alarm" id="btn-save-alarm" onclick="saveAlarm()">
+        SIMPAN ALARM
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL QUICK TIMER -->
+  <div class="modal-overlay" id="timer-modal">
+    <div class="modal-sheet" style="max-width:400px;">
+      <div class="modal-header">
+        <h3>Quick Timer</h3>
+        <button type="button" class="btn-close-modal" onclick="closeQuickTimerModal()">✕</button>
+      </div>
+      <div style="text-align:center; padding:16px 0;">
+        <div id="timer-display" style="font-family:var(--clock-font); font-size:3.2rem; font-weight:800; margin-bottom:16px;">05:00</div>
+        <div style="display:flex; gap:8px; justify-content:center; margin-bottom:18px;">
+          <button type="button" class="preset-chip" onclick="setQuickTimer(1)">1 Menit</button>
+          <button type="button" class="preset-chip" onclick="setQuickTimer(5)">5 Menit</button>
+          <button type="button" class="preset-chip" onclick="setQuickTimer(15)">15 Menit</button>
+          <button type="button" class="preset-chip" onclick="setQuickTimer(25)">25 Menit</button>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="btn-save-alarm" id="btn-timer-start" onclick="toggleQuickTimer()" style="margin:0;">Mulai</button>
+          <button type="button" class="btn-preview-audio" onclick="resetQuickTimer()" style="padding:14px 20px;">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYAR ALARM BERBUNYI FULLSCREEN -->
+  <section id="ringing-screen">
+    <div class="ringing-backdrop"></div>
+    <div class="ringing-content">
+      <div style="margin-top: 10px;">
+        <div style="font-size:0.86rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; opacity:0.9;">BLINK BUDDY ALARM</div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center;">
+        <div class="ringing-bell-badge" style="margin-bottom:24px;">
+          <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+          </svg>
+        </div>
+        <div class="ringing-time" id="ringing-time-text">07:00</div>
+        <div class="ringing-label" id="ringing-label-text">Waktunya Bangun!</div>
+        <div class="ringing-audio-tag" id="ringing-audio-name">Memutar lagu pilihanmu...</div>
+      </div>
+
+      <div class="ringing-controls">
+        <button type="button" class="btn-snooze" id="btn-snooze-action" onclick="snoozeActiveAlarm()">
+          Tunda 10 Menit (Snooze)
+        </button>
+        <button type="button" class="btn-dismiss" onclick="dismissActiveAlarm()">
+          Matikan Alarm
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <audio id="alarm-audio-player" loop preload="auto"></audio>
+  <audio id="preview-audio-player" preload="auto"></audio>
+
+  <script>
+    const THEMES_LIST = [
+      { id: 'pink-white', name: 'Pink & White', icon: '🎀', desc: 'Estetik girly lembut & bersih', quote: 'Lembut, manis, dan penuh energi positif hari ini.', previewBg: 'linear-gradient(135deg, #ff4d8d, #ffc2d8)', previewText: '#ffffff' },
+      { id: 'liquid-glass', name: 'Liquid Glass', icon: '🫧', desc: 'Kaca transparan blur iOS modern', quote: 'Bening, mengambang, dan segar seperti embun pagi.', previewBg: 'linear-gradient(135deg, #a5f3fc, #c4b5fd, #fbcfe8)', previewText: '#0f172a' },
+      { id: 'cartoon', name: 'Kartun Pop', icon: '⚡', desc: 'Ceria dengan garis tebal komik', quote: 'Waktunya beraksi penuh warna dan semangat!', previewBg: '#ffde59', previewText: '#18181b' },
+      { id: 'manga', name: 'Manga Jepang', icon: '✦', desc: 'Hitam putih halftone klasik', quote: 'Panel utama dimulai — fokus dan siap melangkah.', previewBg: '#ffffff', previewText: '#09090b' },
+      { id: 'cyberpunk', name: 'Cyberpunk Neon', icon: '◈', desc: 'Futuristik gelap bercahaya cyan', quote: 'Mode malam aktif — neon menyala di tengah kota.', previewBg: 'linear-gradient(135deg, #090514, #221742)', previewText: '#00f5d4' },
+      { id: 'matcha', name: 'Matcha Latte', icon: '🍃', desc: 'Hijau sage tenang & natural', quote: 'Tenang, seimbang, dan nyaman untuk fokus.', previewBg: 'linear-gradient(135deg, #588157, #ccd5ae)', previewText: '#ffffff' },
+      { id: 'galaxy', name: 'Midnight Galaxy', icon: '✦', desc: 'Langit malam berbintang elegan', quote: 'Tenang di bawah gugusan bintang dan waktu malam.', previewBg: 'linear-gradient(135deg, #1e1b4b, #090d16)', previewText: '#818cf8' },
+      { id: 'sunset', name: 'Sunset Peach', icon: '☀', desc: 'Hangat senja oranye & coral', quote: 'Hangat seperti cahaya senja yang menenangkan.', previewBg: 'linear-gradient(135deg, #f97316, #fecdd3)', previewText: '#ffffff' },
+      { id: 'y2k', name: 'Retro Y2K', icon: '💿', desc: 'Nostalgia magenta & biru elektrik', quote: 'Gaya retro tahun 2000-an penuh kilau cerah.', previewBg: 'linear-gradient(135deg, #ff66c4, #5ce1e6)', previewText: '#ffffff' },
+      { id: 'lavender', name: 'Lavender Dream', icon: '✿', desc: 'Ungu pastel lembut & menenangkan', quote: 'Lembut dan damai untuk istirahat maupun belajar.', previewBg: 'linear-gradient(135deg, #9333ea, #e0e7ff)', previewText: '#ffffff' }
+    ];
+
+    const DAY_NAMES_SHORT = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+    const DAY_NAMES_FULL = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const MONTH_NAMES = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+    let alarms = [];
+    let currentTheme = localStorage.getItem('bb_theme') || 'pink-white';
+    let isAnalogMode = false;
+
+    let draftAudioUrl = null;
+    let draftAudioName = '';
+    let draftAudioBlob = null;
+    let draftWallpaperUrl = 'linear-gradient(135deg,#ff4d8d,#ffb3cf)';
+    let draftWallpaperType = 'gradient';
+    let draftSelectedDays = [];
+
+    let ringingAlarm = null;
+    let lastTriggeredKey = '';
+
+    let db = null;
+    function initDB() {
+      return new Promise((resolve) => {
+        const req = indexedDB.open('BlinkBuddyDB', 1);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains('alarms')) {
+            database.createObjectStore('alarms', { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = (e) => {
+          db = e.target.result;
+          resolve(db);
+        };
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    function loadAlarmsFromDB() {
+      return new Promise((resolve) => {
+        if (!db) return resolve([]);
+        const tx = db.transaction('alarms', 'readonly');
+        const req = tx.objectStore('alarms').getAll();
+        req.onsuccess = () => {
+          const items = (req.result || []).map(item => {
+            if (item.audioBlob instanceof Blob) {
+              item.audioUrl = URL.createObjectURL(item.audioBlob);
+            }
+            return item;
+          });
+          resolve(items);
+        };
+        req.onerror = () => resolve([]);
+      });
+    }
+
+    function saveAlarmToDB(alarmObj) {
+      return new Promise((resolve) => {
+        if (!db) return resolve();
+        const tx = db.transaction('alarms', 'readwrite');
+        tx.objectStore('alarms').put(alarmObj);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    }
+
+    function deleteAlarmFromDB(id) {
+      return new Promise((resolve) => {
+        if (!db) return resolve();
+        const tx = db.transaction('alarms', 'readwrite');
+        tx.objectStore('alarms').delete(id);
+        tx.oncomplete = () => resolve();
+      });
+    }
+
+    function runLoadingSequence() {
+      const bar = document.getElementById('load-progress-bar');
+      const status = document.getElementById('load-status-text');
+      const screen = document.getElementById('loading-screen');
+
+      const steps = [
+        { pct: 24, text: 'Menyiapkan jam presisi...' },
+        { pct: 55, text: 'Memuat 10 tema interaktif...' },
+        { pct: 84, text: 'Menghubungkan pemutar audio kustom...' },
+        { pct: 100, text: 'Selamat datang di BLINK BUDDY!' }
+      ];
+
+      let stepIdx = 0;
+      const interval = setInterval(() => {
+        if (stepIdx < steps.length) {
+          bar.style.width = steps[stepIdx].pct + '%';
+          status.textContent = steps[stepIdx].text;
+          stepIdx++;
+        } else {
+          clearInterval(interval);
+          setTimeout(() => {
+            screen.classList.add('hidden');
+          }, 450);
+        }
+      }, 650);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const h = now.getHours();
+      const m = now.getMinutes();
+      const s = now.getSeconds();
+
+      const hh = String(h).padStart(2, '0');
+      const mm = String(m).padStart(2, '0');
+      const ss = String(s).padStart(2, '0');
+
+      document.getElementById('live-hm').textContent = `${hh}:${mm}`;
+      const secEl = document.getElementById('live-sec');
+      secEl.textContent = ss;
+      secEl.classList.remove('pulse');
+      void secEl.offsetWidth;
+      secEl.classList.add('pulse');
+
+      document.getElementById('live-date').textContent = `${DAY_NAMES_FULL[now.getDay()]}, ${now.getDate()} ${MONTH_NAMES[now.getMonth()]} ${now.getFullYear()}`;
+
+      let greet = 'Selamat Malam';
+      if (h >= 4 && h < 11) greet = 'Selamat Pagi';
+      else if (h >= 11 && h < 15) greet = 'Selamat Siang';
+      else if (h >= 15 && h < 18) greet = 'Selamat Sore';
+      document.getElementById('greeting-text').textContent = greet;
+
+      document.getElementById('hand-sec').setAttribute('transform', `rotate(${s * 6} 100 100)`);
+      document.getElementById('hand-min').setAttribute('transform', `rotate(${m * 6 + s * 0.1} 100 100)`);
+      document.getElementById('hand-hour').setAttribute('transform', `rotate(${(h % 12) * 30 + m * 0.5} 100 100)`);
+
+      if (s === 0) {
+        checkAlarmsTrigger(now, hh, mm);
+      }
+    }
+
+    function checkAlarmsTrigger(now, hh, mm) {
+      const currentDay = now.getDay();
+      const triggerMinuteKey = `${now.toDateString()}-${hh}:${mm}`;
+      if (lastTriggeredKey === triggerMinuteKey) return;
+
+      for (let i = 0; i < alarms.length; i++) {
+        const al = alarms[i];
+        if (!al.enabled) continue;
+        if (al.hour === hh && al.minute === mm) {
+          const isOnce = !al.days || al.days.length === 0;
+          const isDayMatch = isOnce || al.days.includes(currentDay);
+          if (isDayMatch) {
+            lastTriggeredKey = triggerMinuteKey;
+            triggerRingingAlarm(al);
+            if (isOnce) {
+              al.enabled = false;
+              saveAlarmToDB(al);
+              renderAlarms();
+            }
+            break;
+          }
+        }
+      }
+    }
+
+    function toggleClockDisplayMode() {
+      isAnalogMode = !isAnalogMode;
+      document.getElementById('digital-clock-box').classList.toggle('hidden', isAnalogMode);
+      document.getElementById('analog-clock-box').classList.toggle('active', isAnalogMode);
+      document.getElementById('btn-toggle-clock-mode').textContent = isAnalogMode ? 'Mode Digital' : 'Mode Analog';
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.desktop-nav-btn').forEach(b => b.classList.remove('active'));
+
+      document.getElementById('page-' + tabName).classList.add('active');
+      const mBtn = document.getElementById('nav-' + tabName);
+      const dBtn = document.getElementById('dnav-' + tabName);
+      if (mBtn) mBtn.classList.add('active');
+      if (dBtn) dBtn.classList.add('active');
+    }
+
+    function applyTheme(themeId) {
+      currentTheme = themeId;
+      document.documentElement.setAttribute('data-theme', themeId);
+      localStorage.setItem('bb_theme', themeId);
+      const found = THEMES_LIST.find(t => t.id === themeId);
+      if (found) {
+        document.getElementById('active-theme-name').textContent = `Tema: ${found.name}`;
+        document.getElementById('theme-vibe-icon').textContent = found.icon;
+        document.getElementById('theme-vibe-title').textContent = `${found.name} Vibe`;
+        document.getElementById('theme-vibe-quote').textContent = found.quote;
+      }
+      renderThemesGrid();
+    }
+
+    function renderThemesGrid() {
+      const container = document.getElementById('themes-grid-container');
+      container.innerHTML = THEMES_LIST.map(t => `
+        <div class="theme-card ${t.id === currentTheme ? 'active' : ''}" onclick="applyTheme('${t.id}'); showToast('Tema ${t.name} diterapkan!')">
+          <div class="theme-preview-banner" style="background:${t.previewBg}; color:${t.previewText};">
+            ${t.icon} 07:30
+          </div>
+          <div class="theme-card-title">
+            <span>${t.name}</span>
+            ${t.id === currentTheme ? '<span style="color:var(--accent);">✓</span>' : ''}
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">${t.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    function openAlarmModal(editId = null) {
+      stopPreviewAudio();
+      const modal = document.getElementById('alarm-modal');
+      document.getElementById('edit-alarm-id').value = editId || '';
+      document.getElementById('input-audio-file').value = '';
+
+      if (editId) {
+        const al = alarms.find(a => a.id === editId);
+        if (!al) return;
+        document.getElementById('modal-alarm-title').textContent = 'Edit Alarm';
+        document.getElementById('input-hour').value = al.hour;
+        document.getElementById('input-minute').value = al.minute;
+        document.getElementById('input-label').value = al.label;
+        document.getElementById('input-snooze').value = al.snooze || 10;
+
+        draftSelectedDays = [...(al.days || [])];
+        draftAudioBlob = al.audioBlob || null;
+        draftAudioUrl = draftAudioBlob instanceof Blob ? URL.createObjectURL(draftAudioBlob) : al.audioUrl;
+        draftAudioName = al.audioName || '';
+        draftWallpaperUrl = al.wallpaperUrl;
+        draftWallpaperType = al.wallpaperType;
+      } else {
+        const now = new Date();
+        now.setMinutes(now.getMinutes() + 1);
+        document.getElementById('modal-alarm-title').textContent = 'Setel Alarm Baru';
+        document.getElementById('input-hour').value = String(now.getHours()).padStart(2, '0');
+        document.getElementById('input-minute').value = String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('input-label').value = '';
+        document.getElementById('input-snooze').value = '10';
+
+        draftSelectedDays = [];
+        draftAudioUrl = null;
+        draftAudioName = '';
+        draftAudioBlob = null;
+        draftWallpaperUrl = 'linear-gradient(135deg,#ff4d8d,#ffb3cf)';
+        draftWallpaperType = 'gradient';
+      }
+
+      document.getElementById('audio-file-name-display').textContent = draftAudioName || 'Unggah File Audio (MP3 / WAV)';
+      updateWallpaperPreviewUI();
+      syncDaysUI();
+      modal.classList.add('open');
+    }
+
+    function closeAlarmModal() {
+      stopPreviewAudio();
+      document.getElementById('alarm-modal').classList.remove('open');
+    }
+
+    function stepTime(unit, delta) {
+      const el = document.getElementById(unit === 'hour' ? 'input-hour' : 'input-minute');
+      const max = unit === 'hour' ? 23 : 59;
+      let val = parseInt(el.value || '0', 10) + delta;
+      if (val > max) val = 0;
+      if (val < 0) val = max;
+      el.value = String(val).padStart(2, '0');
+    }
+
+    function padTimeInput(el, max) {
+      let val = parseInt(el.value || '0', 10);
+      if (isNaN(val) || val < 0) val = 0;
+      if (val > max) val = max;
+      el.value = String(val).padStart(2, '0');
+    }
+
+    function toggleDayChip(dayNum) {
+      const idx = draftSelectedDays.indexOf(dayNum);
+      if (idx > -1) draftSelectedDays.splice(idx, 1);
+      else draftSelectedDays.push(dayNum);
+      syncDaysUI();
+    }
+
+    function applyRepeatPreset(type) {
+      if (type === 'once') draftSelectedDays = [];
+      else if (type === 'weekdays') draftSelectedDays = [1, 2, 3, 4, 5];
+      else if (type === 'everyday') draftSelectedDays = [0, 1, 2, 3, 4, 5, 6];
+      syncDaysUI();
+    }
+
+    function syncDaysUI() {
+      document.querySelectorAll('.day-chip').forEach(chip => {
+        const d = parseInt(chip.getAttribute('data-day'), 10);
+        chip.classList.toggle('selected', draftSelectedDays.includes(d));
+      });
+
+      document.getElementById('preset-once').classList.toggle('active', draftSelectedDays.length === 0);
+      const isWeekdays = draftSelectedDays.length === 5 && [1,2,3,4,5].every(d => draftSelectedDays.includes(d));
+      document.getElementById('preset-weekdays').classList.toggle('active', isWeekdays);
+      document.getElementById('preset-everyday').classList.toggle('active', draftSelectedDays.length === 7);
+
+      const summary = document.getElementById('repeat-summary-text');
+      if (draftSelectedDays.length === 0) summary.textContent = 'Sekali Saja';
+      else if (draftSelectedDays.length === 7) summary.textContent = 'Setiap Hari';
+      else if (isWeekdays) summary.textContent = 'Senin - Jumat';
+      else {
+        const order = [1, 2, 3, 4, 5, 6, 0];
+        summary.textContent = order.filter(d => draftSelectedDays.includes(d)).map(d => DAY_NAMES_SHORT[d]).join(', ');
+      }
+    }
+
+    function handleAudioUpload(event) {
+      const inputEl = event.target;
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      stopPreviewAudio();
+      if (draftAudioUrl && draftAudioUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(draftAudioUrl);
+      }
+
+      draftAudioBlob = file;
+      draftAudioUrl = URL.createObjectURL(file);
+      draftAudioName = file.name;
+      document.getElementById('audio-file-name-display').textContent = file.name;
+      showToast('Lagu dipilih: ' + file.name);
+      inputEl.value = '';
+    }
+
+    function togglePreviewAudio() {
+      const player = document.getElementById('preview-audio-player');
+      const btn = document.getElementById('btn-test-audio');
+      if (!draftAudioUrl) {
+        showToast('Pilih file audio dari perangkatmu dulu!');
+        return;
+      }
+      if (!player.paused) {
+        stopPreviewAudio();
+      } else {
+        player.src = draftAudioUrl;
+        player.play().then(() => {
+          btn.textContent = 'Stop';
+        }).catch(() => {
+          showToast('Gagal memutar file audio.');
+        });
+      }
+    }
+
+    function stopPreviewAudio() {
+      const player = document.getElementById('preview-audio-player');
+      const btn = document.getElementById('btn-test-audio');
+      player.pause();
+      player.currentTime = 0;
+      if (btn) btn.textContent = 'Tes';
+    }
+
+    function handleWallpaperUpload(event) {
+      const inputEl = event.target;
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        draftWallpaperUrl = e.target.result;
+        draftWallpaperType = 'image';
+        updateWallpaperPreviewUI();
+        showToast('Foto wallpaper dipasang!');
+      };
+      reader.readAsDataURL(file);
+      inputEl.value = '';
+    }
+
+    function selectPresetGradient(grad) {
+      draftWallpaperUrl = grad;
+      draftWallpaperType = 'gradient';
+      updateWallpaperPreviewUI();
+    }
+
+    function updateWallpaperPreviewUI() {
+      const box = document.getElementById('wp-preview-box');
+      if (draftWallpaperType === 'image') {
+        box.style.background = 'none';
+        box.innerHTML = `<img src="${draftWallpaperUrl}" alt="Wallpaper" />`;
+      } else {
+        box.style.background = draftWallpaperUrl;
+        box.innerHTML = '✨';
+      }
+    }
+
+    async function saveAlarm() {
+      const hour = String(document.getElementById('input-hour').value || '07').padStart(2, '0');
+      const minute = String(document.getElementById('input-minute').value || '00').padStart(2, '0');
+      const label = document.getElementById('input-label').value.trim() || 'Alarm Blink Buddy';
+      const snooze = parseInt(document.getElementById('input-snooze').value, 10) || 10;
+      const editId = document.getElementById('edit-alarm-id').value;
+
+      if (!draftAudioBlob && !draftAudioUrl) {
+        showToast('Silakan masukkan file audio dulu!');
+        return;
+      }
+
+      const persistedAudioUrl = draftAudioBlob instanceof Blob ? URL.createObjectURL(draftAudioBlob) : draftAudioUrl;
+
+      const alarmObj = {
+        id: editId || ('alarm_' + Date.now()),
+        hour,
+        minute,
+        label,
+        days: [...draftSelectedDays],
+        audioUrl: persistedAudioUrl,
+        audioName: draftAudioName || 'Audio Kustom',
+        audioBlob: draftAudioBlob,
+        wallpaperUrl: draftWallpaperUrl,
+        wallpaperType: draftWallpaperType,
+        snooze,
+        enabled: true
+      };
+
+      if (editId) {
+        const idx = alarms.findIndex(a => a.id === editId);
+        if (idx > -1) alarms[idx] = alarmObj;
+      } else {
+        alarms.push(alarmObj);
+      }
+
+      alarms.sort((a, b) => (a.hour + a.minute).localeCompare(b.hour + b.minute));
+      await saveAlarmToDB(alarmObj);
+      renderAlarms();
+      closeAlarmModal();
+      showToast(`Alarm ${hour}:${minute} berhasil disimpan!`);
+    }
+
+    function formatDaysBadge(days) {
+      if (!days || days.length === 0) return 'Sekali';
+      if (days.length === 7) return 'Setiap Hari';
+      const isWeekdays = days.length === 5 && [1,2,3,4,5].every(d => days.includes(d));
+      if (isWeekdays) return 'Senin - Jumat';
+      const order = [1, 2, 3, 4, 5, 6, 0];
+      return order.filter(d => days.includes(d)).map(d => DAY_NAMES_SHORT[d]).join(', ');
+    }
+
+    function renderAlarms() {
+      const container = document.getElementById('alarm-list-container');
+      const countLabel = document.getElementById('alarm-count-label');
+      const nextInfo = document.getElementById('next-alarm-info');
+
+      countLabel.textContent = `${alarms.length} alarm tersimpan`;
+      const activeOnes = alarms.filter(a => a.enabled);
+      if (activeOnes.length > 0) {
+        nextInfo.innerHTML = `Alarm aktif: <strong>${activeOnes[0].hour}:${activeOnes[0].minute}</strong> (${activeOnes[0].label})`;
+      } else {
+        nextInfo.textContent = 'Tidak ada alarm aktif';
+      }
+
+      if (alarms.length === 0) {
+        container.innerHTML = `
+          <div class="empty-alarm-card">
+            <h3>Belum Ada Alarm</h3>
+            <p style="font-size:0.86rem; line-height:1.5;">
+              Klik tombol <strong>+ Tambah Alarm</strong> di atas untuk menyetel jam bangun dengan foto & lagu pilihanmu!
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = alarms.map(al => {
+        const thumbHtml = al.wallpaperType === 'image'
+          ? `<img src="${al.wallpaperUrl}" class="alarm-thumb" alt="Wallpaper"/>`
+          : `<div class="alarm-thumb" style="background:${al.wallpaperUrl}; color:#fff;">✨</div>`;
+
+        return `
+          <div class="alarm-item ${al.enabled ? '' : 'inactive'}">
+            <div class="alarm-left" onclick="openAlarmModal('${al.id}')" style="cursor:pointer;">
+              ${thumbHtml}
+              <div class="alarm-info">
+                <div class="alarm-time-val">${al.hour}:${al.minute}</div>
+                <div class="alarm-label-text">${al.label}</div>
+                <div class="alarm-meta-tags">
+                  <span class="meta-badge">${formatDaysBadge(al.days)}</span>
+                  <span class="meta-badge">♪ ${al.audioName}</span>
+                </div>
+              </div>
+            </div>
+            <div class="alarm-actions">
+              <button type="button" class="btn-icon-small" title="Tes Alarm" onclick="triggerRingingAlarmById('${al.id}')">▶</button>
+              <label class="switch">
+                <input type="checkbox" ${al.enabled ? 'checked' : ''} onchange="toggleAlarmStatus('${al.id}', this.checked)">
+                <span class="slider"></span>
+              </label>
+              <button type="button" class="btn-icon-small" title="Hapus" onclick="deleteAlarm('${al.id}')">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function toggleAlarmStatus(id, isChecked) {
+      const al = alarms.find(a => a.id === id);
+      if (!al) return;
+      al.enabled = isChecked;
+      await saveAlarmToDB(al);
+      renderAlarms();
+      showToast(isChecked ? `Alarm ${al.hour}:${al.minute} diaktifkan` : 'Alarm dinonaktifkan');
+    }
+
+    async function deleteAlarm(id) {
+      alarms = alarms.filter(a => a.id !== id);
+      await deleteAlarmFromDB(id);
+      renderAlarms();
+      showToast('Alarm dihapus');
+    }
+
+    function triggerRingingAlarmById(id) {
+      const al = alarms.find(a => a.id === id);
+      if (al) triggerRingingAlarm(al);
+    }
+
+    function triggerRingingAlarm(al) {
+      ringingAlarm = al;
+      const ringScreen = document.getElementById('ringing-screen');
+      const audioPlayer = document.getElementById('alarm-audio-player');
+
+      if (al.wallpaperType === 'image') {
+        ringScreen.style.background = `url("${al.wallpaperUrl}") center/cover no-repeat`;
+      } else {
+        ringScreen.style.background = al.wallpaperUrl;
+      }
+
+      document.getElementById('ringing-time-text').textContent = `${al.hour}:${al.minute}`;
+      document.getElementById('ringing-label-text').textContent = al.label;
+      document.getElementById('ringing-audio-name').textContent = `♪ ${al.audioName}`;
+      document.getElementById('btn-snooze-action').textContent = `Tunda ${al.snooze || 10} Menit (Snooze)`;
+
+      ringScreen.classList.add('active');
+
+      const playUrl = al.audioBlob instanceof Blob ? URL.createObjectURL(al.audioBlob) : al.audioUrl;
+      if (playUrl) {
+        audioPlayer.src = playUrl;
+        audioPlayer.currentTime = 0;
+        audioPlayer.play().catch(() => {
+          showToast('Ketuk layar untuk mengizinkan audio.');
+        });
+      }
+    }
+
+    function dismissActiveAlarm() {
+      const ringScreen = document.getElementById('ringing-screen');
+      const audioPlayer = document.getElementById('alarm-audio-player');
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+      ringScreen.classList.remove('active');
+      ringingAlarm = null;
+      showToast('Alarm dimatikan!');
+    }
+
+    async function snoozeActiveAlarm() {
+      if (!ringingAlarm) return;
+      const mins = ringingAlarm.snooze || 10;
+      const future = new Date(Date.now() + mins * 60000);
+      const snoozeAlarm = {
+        ...ringingAlarm,
+        id: 'snooze_' + Date.now(),
+        hour: String(future.getHours()).padStart(2, '0'),
+        minute: String(future.getMinutes()).padStart(2, '0'),
+        label: ringingAlarm.label + ' (Snooze)',
+        days: [],
+        enabled: true
+      };
+      dismissActiveAlarm();
+      alarms.push(snoozeAlarm);
+      await saveAlarmToDB(snoozeAlarm);
+      renderAlarms();
+      showToast(`Ditunda ke ${snoozeAlarm.hour}:${snoozeAlarm.minute}`);
+    }
+
+    let timerRemainingSec = 300;
+    let timerInterval = null;
+
+    function openQuickTimerModal() {
+      document.getElementById('timer-modal').classList.add('open');
+    }
+
+    function closeQuickTimerModal() {
+      document.getElementById('timer-modal').classList.remove('open');
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(timerRemainingSec / 60)).padStart(2, '0');
+      const s = String(timerRemainingSec % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+
+    function setQuickTimer(mins) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('btn-timer-start').textContent = 'Mulai';
+      timerRemainingSec = mins * 60;
+      updateTimerUI();
+    }
+
+    function toggleQuickTimer() {
+      const btn = document.getElementById('btn-timer-start');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Lanjut';
+      } else {
+        btn.textContent = 'Jeda';
+        timerInterval = setInterval(() => {
+          if (timerRemainingSec > 0) {
+            timerRemainingSec--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Mulai';
+            closeQuickTimerModal();
+            showToast('Waktu Timer Selesai!');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetQuickTimer() {
+      setQuickTimer(5);
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      applyTheme(currentTheme);
+      runLoadingSequence();
+      await initDB();
+      alarms = await loadAlarmsFromDB();
+      renderAlarms();
+      updateClock();
+      setInterval(updateClock, 1000);
+    });
+  </script>
+</body>
+</html>
+Menganalisis
